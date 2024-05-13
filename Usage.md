@@ -1,3 +1,4 @@
+## `status`
 Takes `RepeatMasker` output from centromeric contigs to check and centromeric contigs from a reference.
 
 ### Usage
