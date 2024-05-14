@@ -1,6 +1,4 @@
 ## `status`
-Takes `RepeatMasker` output from centromeric contigs to check and centromeric contigs from a reference.
-
 ### Usage
 ```
 usage: censtats status [-h] -i INPUT [-o OUTPUT] -r REFERENCE [--dst_perc_thr DST_PERC_THR] [--edge_perc_alr_thr EDGE_PERC_ALR_THR] [--edge_len EDGE_LEN]
@@ -30,7 +28,16 @@ options:
 ```bash
 censtats status -i input_cens.out -r ref_cens.out > cens_status.tsv
 ```
-* Reference `RepeatMasker` output can be found [here](https://github.com/logsdon-lab/CenStats/blob/main/test/input/chm13_chm1_cens_v21.trimmed.fa.noheader.out). 
+
+### Input
+1. `RepeatMasker` output from centromeric contigs to check.
+   * Each contig should include `chr?` in its label.
+2. RepeatMasker output from a reference.
+    * Reference `RepeatMasker` output can be found [here](https://github.com/logsdon-lab/CenStats/blob/main/test/input/chm13_chm1_cens_v21.trimmed.fa.noheader.out). 
+
+> [!IMPORTANT]  
+> Annotations should be of a region as close as possible to the central alpha-satellite higher order repeat array. Ideally, 500 to 1000 kbp of centromeric transition region should be added to both ends for best results.
+
 
 ### Output
 Return tab-delimited output with the following fields:
