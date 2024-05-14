@@ -4,7 +4,7 @@ Takes `RepeatMasker` output from centromeric contigs to check and centromeric co
 ### Usage
 ```
 usage: censtats status [-h] -i INPUT [-o OUTPUT] -r REFERENCE [--dst_perc_thr DST_PERC_THR] [--edge_perc_alr_thr EDGE_PERC_ALR_THR] [--edge_len EDGE_LEN]
-                 [--max_alr_len_thr MAX_ALR_LEN_THR]
+                       [--max_alr_len_thr MAX_ALR_LEN_THR] [--reference_prefix REFERENCE_PREFIX]
 
 Determines if centromeres are incorrectly oriented/mapped with respect to a reference.
 
@@ -23,11 +23,14 @@ options:
   --edge_len EDGE_LEN   Edge len to calculate edge_perc_alr_thr.
   --max_alr_len_thr MAX_ALR_LEN_THR
                         Length of largest ALR needed in a contig to not be considered a partial centromere.
+  --reference_prefix REFERENCE_PREFIX
+                        Reference prefix.
 ```
 
 ```bash
 censtats status -i input_cens.out -r ref_cens.out > cens_status.tsv
 ```
+* Reference `RepeatMasker` output can be found [here](https://github.com/logsdon-lab/CenStats/blob/main/test/input/chm13_chm1_cens_v21.trimmed.fa.noheader.out). 
 
 ### Output
 Return tab-delimited output with the following fields:
