@@ -86,3 +86,42 @@ Two metrics are used to determine orientation and mapping.
 
 ### Sources
 1. Guarracino, A., Buonaiuto, S., de Lima, L.G. et al. Recombination between heterologous human acrocentric chromosomes. Nature 617, 335–343 (2023). https://doi.org/10.1038/s41586-023-05976-y
+
+## `length`
+### Usage
+```
+usage: censtats length [-h] [-i INPUT] [-o OUTPUT] [--bp_jump_thr BP_JUMP_THR] [--arr_len_thr ARR_LEN_THR]
+
+Estimate HOR array length from stv bed file / HumAS-HMMER output.
+
+options:
+  -h, --help            show this help message and exit
+  -i INPUT, --input INPUT
+                        Input stv row bed file produced by HumAS-HMMER and stv. Expects columns: ['chr', 'start', 'stop', 'hor', 'other', 'strand']
+  -o OUTPUT, --output OUTPUT
+                        Output bed file with columns: ['chr_name', 'start_pos', 'stop_pos', 'len']
+  --bp_jump_thr BP_JUMP_THR
+                        Base pair jump threshold to group by
+  --arr_len_thr ARR_LEN_THR
+                        Length threshold to filter out.
+```
+
+```bash
+censtats length -i stv_row.bed > hor_len.bed
+```
+
+### Input
+Takes as input, structural variant (StV) bed files from [`stv`](https://github.com/fedorrik/stv).
+
+```
+chr10:38500001-42550000	39631089	39631260	S1C10H1L.1	0	+	39631089	39631260	0,0,0
+chr10:38500001-42550000	39631770	39631939	S1C10H1L.5	0	+	39631770	39631939	0,0,0
+chr10:38500001-42550000	39633797	39635153	S1C10H1L.5_2-3_5_7-8	0	+	39633797	39635153	0,0,0
+```
+
+### Output
+Returns as output, the coordinates of live HOR arrays per chromosome and their length.
+
+```
+chr10:38500001-42550000	39631089	41664590	2030117
+```
