@@ -2,7 +2,7 @@
 ### Usage
 ```
 usage: censtats status [-h] -i INPUT [-o OUTPUT] -r REFERENCE [--dst_perc_thr DST_PERC_THR] [--edge_perc_alr_thr EDGE_PERC_ALR_THR] [--edge_len EDGE_LEN]
-                       [--max_alr_len_thr MAX_ALR_LEN_THR] [--reference_prefix REFERENCE_PREFIX]
+                       [--max_alr_len_thr MAX_ALR_LEN_THR] [--reference_prefix REFERENCE_PREFIX] [--restrict_13_21] [--restrict_14_22]
 
 Determines if centromeres are incorrectly oriented/mapped with respect to a reference.
 
@@ -23,6 +23,8 @@ options:
                         Length of largest ALR needed in a contig to not be considered a partial centromere.
   --reference_prefix REFERENCE_PREFIX
                         Reference prefix.
+  --restrict_13_21      Restrict mapping to chromosomes 13 and 21 for chr13 and chr21 contigs.
+  --restrict_14_22      Restrict mapping to chromosomes 14 and 22 for chr14 and chr22 contigs.
 ```
 
 ```bash
