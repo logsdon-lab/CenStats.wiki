@@ -64,15 +64,13 @@ Two metrics are used to determine orientation and mapping.
 1. Every centromeric contig and its reverse orientation is paired with a reference centromeric contig.
     * Repeat types are used to gauge similarity.
 
-2. Next, the both metrics are calculated for each pair.
-    * If both chromosomes in a pair are acrocentric and have similar number of HOR arrays, then only repeats along the q-arm are used.
-        * This is due to high recombination along the p-arms [1].
+2. Next, both metrics are calculated for each pair.
 
 3. Partial contigs are checked by calculating the percentage of `ALR/Alpha` repeat types along the edges of the contig.
     * If the percentage is greater than a set threshold, the contig is considered partial.
     * If the above condition is not met, also check the length of the largest ALR repeat found.
-        * If does not meet a set threshold, consider the contig as partial.
-        * This handles edges cases for chr21 and chr22 contigs which have only have the q-arm which would meet the first condition but miss the central ALR.
+        * If it does not meet a set threshold, consider the contig as partial.
+        * This handles edge cases for chr21 and chr22 contigs which have only the q-arm which would meet the first condition but miss the central ALR.
 
 4. The results for each pair are grouped by contig and merged/filtered depending on the metric.
     * Jaccard index
@@ -82,12 +80,8 @@ Two metrics are used to determine orientation and mapping.
         * We also calculate create a separate table with only pairs with matching chromosomes to use as a default pair if no pairs remain after filtering.
 
 5. The results are joined by contig and determined by the following checks:
-    * If *both jaccard index and edit distance agree*, the chromosome contig name is remapped to the reference chromosome. Its orientation is used.
+    * If *both Jaccard index and edit distance agree*, the chromosome contig name is remapped to the reference chromosome. Its orientation is used.
     * If *neither metric agrees*, the chromosome contig name remains the same. The orientation is determined by the best match in the separate table with only pairs with matching chromosomes.
-
-
-### Sources
-1. Guarracino, A., Buonaiuto, S., de Lima, L.G. et al. Recombination between heterologous human acrocentric chromosomes. Nature 617, 335–343 (2023). https://doi.org/10.1038/s41586-023-05976-y
 
 ## `length`
 ### Usage
