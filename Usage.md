@@ -236,6 +236,8 @@ options:
   --round_ndigits ROUND_NDIGITS
                         Round identity to specified ndigits.
 ```
+* Parameters are identical to ModDotPlot's [documentation](https://github.com/marbl/ModDotPlot?tab=readme-ov-file#standard-arguments).
+
 ### Input
 * Fasta file. Single or multiple sequences are supported.
 
