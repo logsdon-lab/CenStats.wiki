@@ -86,20 +86,31 @@ Two metrics are used to determine orientation and mapping.
 ## `length`
 ### Usage
 ```
-usage: censtats length [-h] [-i INPUT] [-o OUTPUT] [--bp_jump_thr BP_JUMP_THR] [--arr_len_thr ARR_LEN_THR]
+usage: censtats length [-h] [-i INPUT_STV] [-r INPUT_RM] [-o OUTPUT] [-s OUTPUT_STRAND] [-mu BP_MERGE_UNITS] [-mb BP_MERGE_BLKS] [-ub MIN_BLK_HOR_UNITS] [-ua MIN_ARR_HOR_UNITS] [-fp MIN_ARR_PROP] [-fl MIN_ARR_LEN]
 
 Estimate HOR array length from stv bed file / HumAS-HMMER output.
 
 options:
   -h, --help            show this help message and exit
-  -i INPUT, --input INPUT
-                        Input stv row bed file produced by HumAS-HMMER and stv. Expects columns: ['chr', 'start', 'stop', 'hor', 'other', 'strand']
-  -o OUTPUT, --output OUTPUT
-                        Output bed file with columns: ['chr_name', 'start_pos', 'stop_pos', 'len']
-  --bp_jump_thr BP_JUMP_THR
-                        Base pair jump threshold to group by
-  --arr_len_thr ARR_LEN_THR
-                        Length threshold to filter out.
+  -i, --input_stv INPUT_STV
+                        Input stv row bed file produced by HumAS-HMMER and stv. Expects columns: ['chrom', 'chrom_st', 'chrom_end', 'name', 'score', 'strand']
+  -r, --input_rm INPUT_RM
+                        Input tab-delimited RepeatMasker file with no header. Prevents joining across. Expects columns: ['contig', 'start', 'end', 'type', 'rClass'] at indices [4, 5, 6, 9, 10].
+  -o, --output OUTPUT   Output bed file with columns: ['chrom', 'chrom_st', 'chrom_end', 'name', 'score', 'prop']
+  -s, --output_strand OUTPUT_STRAND
+                        Output bed file with columns: ['chrom', 'chrom_st', 'chrom_end', 'name', 'score', 'prop']
+  -mu, --bp_merge_units BP_MERGE_UNITS
+                        Merge HOR units into HOR blocks within this number of base pairs.
+  -mb, --bp_merge_blks BP_MERGE_BLKS
+                        Merge HOR blocks into HOR arrays within this number of bases pairs.
+  -ub, --min_blk_hor_units MIN_BLK_HOR_UNITS
+                        HOR blocks must have at least n HOR units unbroken.
+  -ua, --min_arr_hor_units MIN_ARR_HOR_UNITS
+                        Require that an HOR array have at least n HOR units.
+  -fp, --min_arr_prop MIN_ARR_PROP
+                        Require that an HOR array is greater than .
+  -fl, --min_arr_len MIN_ARR_LEN
+                        Require that an HOR array is this size in bp.
 ```
 
 ```bash
@@ -117,9 +128,17 @@ chr10:38500001-42550000	39633797	39635153	S1C10H1L.5_2-3_5_7-8	0	+	39633797	3963
 
 ### Output
 * Coordinates of live HOR arrays per chromosome and their length.
+* Format `['chrom', 'chrom_st', 'chrom_end', 'name', 'score', 'prop']`
+    * `name` - length of HOR array
+    * `score` - Number of HORs merged.
+    * `prop` - Proportion of merged HOR array that contains HOR units.
 
 ```
-chr10:38500001-42550000	39631089	41664590	2030117
+chm13_chr1:121119216-127324115  121796161       126300487       4504326 9458    0.9976622473595383
+chm13_chr2:91797405-95195171    92316506        94672685        2356179 4578    0.990176892332883
+chm13_chr3:89839389-96998088    91735126        92595837        860711  343     0.9994051429573922
+chm13_chr3:89839389-96998088    92869620        92903114        33494   13      0.9996417268764555
+chm13_chr3:89839389-96998088    95863532        96414947        551415  260     0.9995302993208383
 ```
 
 ## `non-redundant`
