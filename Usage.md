@@ -186,3 +186,39 @@ chr1:121119252-127324151	5001	10000	83.406
 chr1:121119252-127324151	1	5000	chr1:121119252-127324151	1	5000	100.0
 chr1:121119252-127324151	1	5000	chr1:121119252-127324151	5001	10000	96.851
 ```
+
+## `kmer-entropy`
+### Usage
+```
+usage: censtats kmer-entropy [-h] -i INPUT [-w WINDOW] [-k KMER_SIZE] -o OUTDIR [-c CORES] [--omit_plot]
+
+Calculate shannon index across a region from kmers.
+
+options:
+  -h, --help            show this help message and exit
+  -i INPUT, --input INPUT
+                        Fasta file of region to evaluate.
+  -w WINDOW, --window WINDOW
+                        Window size. Default: 100000
+  -k KMER_SIZE, --kmer-size KMER_SIZE
+                        Kmer size. Default: 100
+  -o OUTDIR, --outdir OUTDIR
+                        Output dir. Will produce a BED9 file where 'score' corresponds to the Shannon index. The
+                        plot visualizes this value across the given repeat region.
+  -c CORES, --cores CORES
+                        Number of cores to use.
+  --omit_plot           Omit plot.
+```
+
+### Input
+Fasta file.
+
+### Output
+1. BED9 file with Shannon index in the `score` column.
+    * The `rgb` column scales with the index value ranging red to orange to green.
+```
+haplotype1-0000001	80	100080	shannon_index	0.417	+	80	100080	255,137,0
+haplotype1-0000001	100080	200080	shannon_index	0.379	+	100080	200080	255,126,0
+```
+2. Shannon index plot.
+    * Can be omitted with `--omit-plot`
