@@ -1,0 +1,1 @@
+**Shenghan Gao, Keisuke K. Oshima**, Shu-Cheng Chuang, Mark Loftus, Annalaura Montanari, David S. Gordon, Human Genome Structural Variation Consortium, Human Pangenome Reference Consortium, PingHsun Hsieh, Miriam K. Konkel, Mario Ventura, Glennis A. Logsdon bioRxiv 2025.12.09.693231; doi: https://doi.org/10.64898/2025.12.09.693231 
